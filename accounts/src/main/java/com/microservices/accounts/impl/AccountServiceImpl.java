@@ -1,0 +1,63 @@
+package com.microservices.accounts.impl;
+
+import com.microservices.accounts.constants.Constants;
+import com.microservices.accounts.dto.AccountsDto;
+import com.microservices.accounts.dto.CustomerDto;
+import com.microservices.accounts.entity.Account;
+import com.microservices.accounts.entity.Customer;
+import com.microservices.accounts.exception.CustomerAlreadyExistsException;
+import com.microservices.accounts.repository.AccountRepository;
+import com.microservices.accounts.repository.CustomerRepository;
+import com.microservices.accounts.service.AccountService;
+import lombok.AllArgsConstructor;
+import org.modelmapper.ModelMapper;
+import org.springframework.stereotype.Service;
+
+import java.time.LocalDateTime;
+import java.util.Optional;
+import java.util.Random;
+
+@Service
+@AllArgsConstructor
+public class AccountServiceImpl implements AccountService{
+
+    private AccountRepository accountRepository;
+    private CustomerRepository customerRepository;
+    private ModelMapper modelMapper;
+
+    @Override
+    public void createCustomerAndAccount(CustomerDto customerDto) {
+
+
+
+        Customer customer = modelMapper.map(customerDto , Customer.class);
+
+        Optional<Customer> optionalCustomer = customerRepository.findByPhoneNo(customerDto.getPhoneNo());
+        if(optionalCustomer.isPresent()){
+            throw new CustomerAlreadyExistsException("Mobile Number" , customerDto.getPhoneNo());
+        }
+        customer.setCreatedAt(LocalDateTime.now());
+        customer.setAddress(Constants.ADDRESS);
+
+        Customer savedCustomer = customerRepository.save(customer);
+        accountRepository.save(createNewAccount(savedCustomer));
+
+    }
+
+    private Account createNewAccount(Customer customer){
+
+        Account account = new Account();
+        account.setCustomerId(customer.getCustomerId());
+        account.setAccountType(Constants.SAVINGS);
+        account.setBranchAddress(Constants.ADDRESS);
+        long accountNumber = 1000000000L + new Random().nextLong(9000000000L);
+
+        while (accountRepository.existsByAccountNo(accountNumber)) {
+            accountNumber = 1000000000L + new Random().nextLong(9000000000L);
+        }
+        account.setAccountNo(accountNumber);
+        account.setCreatedAt(LocalDateTime.now());
+        return account;
+
+    }
+}
