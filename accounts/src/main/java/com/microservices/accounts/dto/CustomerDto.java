@@ -9,5 +9,6 @@ public class CustomerDto {
     private String email;
 
     private String phoneNo;
+    private AccountsDto accountsDto;
 }
 

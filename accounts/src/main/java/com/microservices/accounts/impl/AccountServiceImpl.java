@@ -5,6 +5,7 @@ import com.microservices.accounts.dto.AccountsDto;
 import com.microservices.accounts.dto.CustomerDto;
 import com.microservices.accounts.entity.Account;
 import com.microservices.accounts.entity.Customer;
+import com.microservices.accounts.exception.ResourceNotFoundException;
 import com.microservices.accounts.exception.CustomerAlreadyExistsException;
 import com.microservices.accounts.repository.AccountRepository;
 import com.microservices.accounts.repository.CustomerRepository;
@@ -44,6 +45,8 @@ public class AccountServiceImpl implements AccountService{
 
     }
 
+
+
     private Account createNewAccount(Customer customer){
 
         Account account = new Account();
@@ -60,4 +63,20 @@ public class AccountServiceImpl implements AccountService{
         return account;
 
     }
+
+    @Override
+    public CustomerDto fetchAccount(String phoneNo) {
+        Customer customer = customerRepository.findByPhoneNo(phoneNo).orElseThrow(
+                () -> new ResourceNotFoundException("Customer" , "Phone Number" , phoneNo)
+        );
+
+        Account account = accountRepository.findByCustomerId(customer.getCustomerId()).orElseThrow(
+                () -> new ResourceNotFoundException("Account" , "Customer Id" , customer.getCustomerId().toString())
+        );
+
+        CustomerDto customerDto = modelMapper.map(customer , CustomerDto.class);
+        customerDto.setAccountsDto(modelMapper.map(account , AccountsDto.class));
+        return customerDto;
+    }
+
 }

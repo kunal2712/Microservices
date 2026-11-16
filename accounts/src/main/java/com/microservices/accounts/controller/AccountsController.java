@@ -23,4 +23,16 @@ public class AccountsController {
         return new ResponseEntity<>(new ResponseDto(HttpStatus.CREATED.toString(), Constants.ACCOUNT_CREATION_SUCCESSFULL) , HttpStatus.CREATED);
     }
 
+    /*
+        {
+          "name": "kunal",
+          "email": "kunal@mail.com",
+          "phoneNo": "9876543210"
+        }
+     */
+
+    @GetMapping("/fetchAccount")
+    public ResponseEntity<CustomerDto> fetchAccount(@RequestParam String phoneNo){
+        return new ResponseEntity<>(accountService.fetchAccount(phoneNo) , HttpStatus.OK);
+    }
 }

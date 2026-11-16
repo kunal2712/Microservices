@@ -10,4 +10,6 @@ import org.springframework.stereotype.Service;
 @Service
 public interface AccountService  {
      void createCustomerAndAccount(CustomerDto customerDto);
+
+    CustomerDto fetchAccount(String phoneNo);
 }
