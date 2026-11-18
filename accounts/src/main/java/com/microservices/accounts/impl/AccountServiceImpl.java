@@ -79,4 +79,42 @@ public class AccountServiceImpl implements AccountService{
         return customerDto;
     }
 
+    @Override
+    public boolean updateAccount(CustomerDto customerDto) {
+        boolean isUpdated = false;
+
+        AccountsDto accountsDto = customerDto.getAccountsDto();
+        if(accountsDto != null){
+            Account account = accountRepository.findById(accountsDto.getAccountNo()).orElseThrow(
+                    () ->  new ResourceNotFoundException("Account" , "Account Number" , accountsDto.getAccountNo().toString())
+            );
+            modelMapper.map(accountsDto , account);
+            accountRepository.save(account);
+
+            Long customerId = account.getCustomerId();
+
+            Customer customer  = customerRepository.findById(customerId).orElseThrow(
+                    () -> new ResourceNotFoundException("Customer" , "Customer Id" , customerId.toString())
+            );
+            modelMapper.map(customerDto, customer);
+            customerRepository.save(customer);
+            isUpdated = true;
+        }
+
+        return isUpdated;
+    }
+
+    @Override
+    public void deleteAccount(String phoneNo) {
+        Customer customer = customerRepository.findByPhoneNo(phoneNo).orElseThrow(
+                () -> new ResourceNotFoundException("Customer" , "Phone Number" ,phoneNo)
+        );
+        Long customerId = customer.getCustomerId();
+        customerRepository.deleteById(customerId);
+        Account account = accountRepository.findByCustomerId(customerId).orElseThrow(
+                () -> new ResourceNotFoundException("Account" , "Customer ID" , customerId.toString())
+        );
+        accountRepository.delete(account);
+    }
+
 }
