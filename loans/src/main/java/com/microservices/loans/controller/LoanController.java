@@ -1,6 +1,5 @@
 package com.microservices.loans.controller;
 
-import com.microservices.loans.constants.Constants;
 import com.microservices.loans.constants.LoanConstants;
 import com.microservices.loans.dto.LoanDto;
 import com.microservices.loans.dto.ResponseDto;
