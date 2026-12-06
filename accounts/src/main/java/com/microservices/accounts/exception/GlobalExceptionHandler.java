@@ -1,7 +1,6 @@
 package com.microservices.accounts.exception;
 
 import com.microservices.accounts.dto.ErrorResponseDto;
-import org.jspecify.annotations.Nullable;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.HttpStatusCode;

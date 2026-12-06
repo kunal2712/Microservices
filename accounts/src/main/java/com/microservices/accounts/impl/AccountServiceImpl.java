@@ -37,7 +37,7 @@ public class AccountServiceImpl implements AccountService{
         if(optionalCustomer.isPresent()){
             throw new CustomerAlreadyExistsException("Mobile Number" , customerDto.getPhoneNo());
         }
-        customer.setCreatedAt(LocalDateTime.now());
+
         customer.setAddress(Constants.ADDRESS);
 
         Customer savedCustomer = customerRepository.save(customer);
@@ -59,7 +59,6 @@ public class AccountServiceImpl implements AccountService{
             accountNumber = 1000000000L + new Random().nextLong(9000000000L);
         }
         account.setAccountNo(accountNumber);
-        account.setCreatedAt(LocalDateTime.now());
         return account;
 
     }

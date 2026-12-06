@@ -4,6 +4,9 @@ import com.microservices.accounts.constants.Constants;
 import com.microservices.accounts.dto.CustomerDto;
 import com.microservices.accounts.dto.ResponseDto;
 import com.microservices.accounts.service.AccountService;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Pattern;
 import lombok.AllArgsConstructor;
@@ -17,10 +20,22 @@ import org.springframework.web.bind.annotation.*;
 @RequestMapping(value = "/api" , produces = {MediaType.APPLICATION_JSON_VALUE})
 @AllArgsConstructor
 @Validated
+@Tag(
+        name="CRUD REST Api's for Accounts Microservices",
+        description = "CRUD REST Api's for Accounts Microservices to create , read , update and delete accounts."
+)
 public class AccountsController {
 
     private AccountService accountService;
 
+    @Operation(
+            summary = "Create new Account",
+            description = "Rest API to create a new Account"
+    )
+    @ApiResponse(
+            responseCode = "201",
+            description = "Http Status Created"
+    )
     @PostMapping("/createAccount")
     public ResponseEntity<ResponseDto> createAccount(@Valid @RequestBody CustomerDto customerDto){
         accountService.createCustomerAndAccount(customerDto);
