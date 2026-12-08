@@ -26,4 +26,13 @@ public class LoanController {
                 .status(HttpStatus.CREATED)
                 .body(new ResponseDto(LoanConstants.STATUS_201, LoanConstants.MESSAGE_201));
     }
+
+
+    @PutMapping("/update")
+    public ResponseEntity<ResponseDto> updateLoan(@RequestBody LoanDto loanDto) {
+        loanService.updateLoan(loanDto);
+        return ResponseEntity
+                .status(HttpStatus.OK)
+                .body(new ResponseDto(LoanConstants.STATUS_200, LoanConstants.MESSAGE_200));
+    }
 }

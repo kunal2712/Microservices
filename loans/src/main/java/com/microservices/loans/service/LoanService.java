@@ -9,4 +9,7 @@ import org.springframework.stereotype.Service;
 public interface LoanService {
 
     void createLoan(String phoneNo);
+
+    boolean updateLoan(LoanDto loanDto);
+
 }
